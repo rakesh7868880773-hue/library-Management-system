@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage student records">
+  <title>Students · Library Management System</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img class="brand-logo" src="/images/logo.svg" alt="">
+      <div><div class="brand-name">Library MS</div><div class="brand-sub">Admin Panel</div></div>
+    </div>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <div class="nav-section">Overview</div>
+      <a class="nav-link" href="/dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+        Dashboard
+      </a>
+      <div class="nav-section">Library</div>
+      <a class="nav-link" href="/books.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        Books
+      </a>
+      <a class="nav-link is-active" href="/students.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Students
+      </a>
+      <a class="nav-link" href="/issue-books.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        Issue Books
+      </a>
+      <a class="nav-link" href="/returns.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        Returns
+      </a>
+      <a class="nav-link" href="/reports.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        Reports
+      </a>
+    </nav>
+    <div class="sidebar-foot"><strong>LMS v1.0</strong>College mini project<br>Node &middot; Express &middot; MongoDB</div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="topbar-title">Admin Console <small id="topbarDate">&nbsp;</small></div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <div class="profile"><div class="avatar" id="userAvatar">A</div><div class="profile-meta"><strong id="userName">Administrator</strong><span>Librarian</span></div></div>
+        <div class="topbar-divider"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span class="logout-label">Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1>Students</h1>
+          <p class="page-sub">Manage registered student borrowers, portal logins, QR passes and college sync.</p>
+        </div>
+        <div class="action-btns">
+          <button type="button" class="btn btn-ghost" id="importStudentsBtn">Import / Sync</button>
+          <button type="button" class="btn btn-primary" id="addStudentBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Student
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input class="input search-input" id="searchInput" type="search" placeholder="Search by name, register number or email…" maxlength="100">
+        </div>
+        <select class="input filter-select" id="deptFilter">
+          <option value="">All Departments</option>
+        </select>
+        <select class="input filter-select" id="yearFilter">
+          <option value="">All Years</option>
+          <option value="1">Year 1</option>
+          <option value="2">Year 2</option>
+          <option value="3">Year 3</option>
+          <option value="4">Year 4</option>
+          <option value="5">Year 5</option>
+        </select>
+      </div>
+
+      <section class="card" aria-labelledby="studentTableTitle">
+        <div class="card-head">
+          <div>
+            <h2 id="studentTableTitle">Student Records</h2>
+            <p class="card-sub" id="studentCountLabel">Loading…</p>
+          </div>
+        </div>
+
+        <div class="table-loading" id="tableLoading">
+          <div class="skeleton-row"><div class="skeleton skeleton-dot"></div><div class="skeleton-lines"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div></div>
+          <div class="skeleton-row"><div class="skeleton skeleton-dot"></div><div class="skeleton-lines"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div></div>
+          <div class="skeleton-row"><div class="skeleton skeleton-dot"></div><div class="skeleton-lines"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div></div>
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+          </div>
+          <h3 id="emptyTitle">No students found</h3>
+          <p id="emptyText">Add your first student or adjust your search filters.</p>
+          <button type="button" class="btn btn-primary" id="emptyAddBtn" style="margin-top:14px">Add Student</button>
+        </div>
+
+        <div class="table-wrap hidden" id="tableWrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Register No.</th>
+                <th scope="col">Department</th>
+                <th scope="col">Year</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Books</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination hidden" id="pagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Student modal -->
+  <div class="modal-overlay" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="studentModalTitle">Add Student</h3>
+        <button type="button" class="modal-close-btn" id="studentModalClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="studentForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="studentId">
+          <div class="form-grid">
+            <div class="field form-col-2">
+              <label for="studentName">Full Name <span class="req">*</span></label>
+              <input class="input" id="studentName" type="text" maxlength="100" placeholder="e.g. Arjun Mehta" required>
+            </div>
+            <div class="field">
+              <label for="studentRegNo">Register Number <span class="req">*</span></label>
+              <input class="input" id="studentRegNo" type="text" maxlength="30" placeholder="e.g. CS2021001" required>
+            </div>
+            <div class="field">
+              <label for="studentDept">Department <span class="req">*</span></label>
+              <input class="input" id="studentDept" type="text" maxlength="100" placeholder="e.g. Computer Science" list="deptList" required>
+              <datalist id="deptList"></datalist>
+            </div>
+            <div class="field">
+              <label for="studentEmail">Email <span class="req">*</span></label>
+              <input class="input" id="studentEmail" type="email" maxlength="150" placeholder="e.g. arjun@college.edu" required>
+            </div>
+            <div class="field">
+              <label for="studentPhone">Phone <span class="req">*</span></label>
+              <input class="input" id="studentPhone" type="tel" maxlength="20" placeholder="e.g. 9876543210" required>
+            </div>
+            <div class="field">
+              <label for="studentYear">Year of Study <span class="req">*</span></label>
+              <select class="input" id="studentYear" required>
+                <option value="">— Select year —</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+                <option value="5">5th Year</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="studentPassword">Portal Password</label>
+              <input class="input" id="studentPassword" type="password" maxlength="200" placeholder="Defaults to register number">
+            </div>
+            <div class="field form-col-2">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="studentActive" checked>
+                Student Portal Access Active
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="studentCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="studentSaveBtn">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Save Student</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Details & QR Pass Modal -->
+  <div class="modal-overlay" id="studentDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="detailTitle">Student Details</h3>
+        <button type="button" class="modal-close-btn" id="detailCloseBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="studentDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Bulk Import / College Sync Modal -->
+  <div class="modal-overlay" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="importModalTitle">College Student Database Import</h3>
+        <button type="button" class="modal-close-btn" id="importCloseBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="importForm">
+        <div class="modal-body" style="display:grid;gap:14px">
+          <p class="card-sub">Upload a CSV file or paste CSV lines with columns: <code>register_number,name,department,email,phone,year_of_study</code></p>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <input type="file" id="importCsvFile" accept=".csv,text/csv">
+            <button type="button" class="btn btn-ghost btn-sm" id="loadSampleCsvBtn">Load Sample Rows</button>
+          </div>
+          <textarea class="input" id="importCsvText" rows="6" placeholder="CS2024001,Aarav Nair,Computer Science,aarav.nair@college.edu,9876501234,1"></textarea>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+            <input type="checkbox" id="importUpdateExisting">
+            Update existing students matching register number
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="importCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="importSubmitBtn">Run Import</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/qr.js"></script>
+  <script src="/js/students.js"></script>
+</body>
+</html>

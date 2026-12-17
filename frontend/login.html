@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal sign-in for Smart Library Management System">
+  <title>Login · Smart Library Management System</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+
+    <!-- Left brand panel -->
+    <section class="auth-brand">
+      <div class="auth-lockup">
+        <img src="/images/logo.svg" alt="Library Management logo">
+        <div>
+          <strong>Smart Library MS</strong>
+          <span>College Library Portal</span>
+        </div>
+      </div>
+
+      <div class="auth-copy">
+        <span class="auth-eyebrow">College Library &middot; Unified Portal</span>
+        <h1>Every book, every student, automatic reminders.</h1>
+        <p>
+          Access your dedicated portal — check borrowed books &amp; fines as a student,
+          scan QR codes &amp; process loans as a librarian, or administer the full library system.
+        </p>
+
+        <ul class="auth-points">
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </span>
+            Book catalogue with live copy availability &amp; QR labels
+          </li>
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+            Student portal with register number login &amp; borrowing history
+          </li>
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            Automatic SMS reminders, overdue fines &amp; reports
+          </li>
+        </ul>
+      </div>
+
+      <p class="auth-foot"><a href="/" style="color:rgba(255,255,255,0.85);text-decoration:underline">&larr; Back to Library Homepage</a></p>
+    </section>
+
+    <!-- Right sign-in panel -->
+    <section class="auth-panel">
+      <div class="auth-card-wrap">
+        <div class="auth-card">
+          <div class="role-tabs" role="tablist" aria-label="Select login portal">
+            <button type="button" class="role-tab is-active" data-role="admin" role="tab" aria-selected="true">Admin</button>
+            <button type="button" class="role-tab" data-role="librarian" role="tab" aria-selected="false">Librarian</button>
+            <button type="button" class="role-tab" data-role="student" role="tab" aria-selected="false">Student</button>
+          </div>
+
+          <span class="auth-pill" id="rolePill">Admin access</span>
+          <h2>Welcome back</h2>
+          <p class="auth-sub" id="roleSub">Sign in with your administrator account to open the library dashboard.</p>
+
+          <div id="loginAlert" class="alert alert--error hidden" role="alert" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="loginAlertText">Invalid username or password.</span>
+          </div>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="field">
+              <label for="username" id="identifierLabel">Username</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input
+                  class="input"
+                  id="username"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="Enter your username"
+                  maxlength="50"
+                  required
+                  autofocus
+                >
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap pw-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <input
+                  class="input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  maxlength="200"
+                  required
+                >
+                <button type="button" class="pw-toggle" id="togglePassword" aria-label="Show password" aria-pressed="false">
+                  <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg id="eyeClosed" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="loginBtn" type="submit">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Sign in</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <div class="demo-note" id="demoNote">
+            <strong>Default Admin:</strong> <code>admin</code> / <code>admin123</code>
+          </div>
+        </div>
+
+        <p class="auth-legal">Protected area. Unauthorized access is not permitted.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

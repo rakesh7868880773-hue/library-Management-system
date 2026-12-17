@@ -1,0 +1,35 @@
+{
+  "name": "library-management-system",
+  "version": "1.0.0",
+  "description": "College Library Management System built with Node.js, Express.js, MongoDB and vanilla JavaScript.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "db:test": "node scripts/test-connection.js",
+    "db:setup": "node scripts/init-db.js",
+    "db:reset": "node scripts/init-db.js --reset",
+    "test": "node .smoke-test.js"
+  },
+  "keywords": [
+    "library",
+    "management",
+    "express",
+    "mongodb",
+    "mongoose",
+    "college-project"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mongoose": "^9.13.1",
+    "mysql2": "^3.12.0"
+  }
+}

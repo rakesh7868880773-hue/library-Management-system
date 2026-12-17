@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Library Portal">
+  <title>Student Portal · Smart Library Management System</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img class="brand-logo" src="/images/logo.svg" alt="">
+      <div>
+        <div class="brand-name">Smart Library</div>
+        <div class="brand-sub">Student Portal</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Student navigation">
+      <div class="nav-section">My Library</div>
+      <button type="button" class="nav-link is-active" data-stab="overview" style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">My Borrowed &amp; Profile</button>
+      <button type="button" class="nav-link" data-stab="reminders" style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">Fines &amp; SMS Reminders</button>
+      <button type="button" class="nav-link" data-stab="catalogue" style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">Search Available Books</button>
+      <div class="nav-section">Account</div>
+      <button type="button" class="nav-link" id="openPwdModalBtn" style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">Change Password</button>
+      <a class="nav-link" href="/">Library Homepage</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <strong>Student Access</strong>
+      Personal records &amp; catalog<br>
+      SMS alerts enabled
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="topbar-title">Student Portal <small id="stuTopReg">&nbsp;</small></div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <div class="profile">
+          <div class="avatar" id="stuAvatar">S</div>
+          <div class="profile-meta">
+            <strong id="stuName">Student</strong>
+            <span id="stuDept">&mdash;</span>
+          </div>
+        </div>
+        <div class="topbar-divider"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="stuLogoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1>Welcome, <span id="stuGreeting">Student</span></h1>
+          <p class="page-sub">View your borrowed books, return deadlines, pending fines, SMS reminders and available books.</p>
+        </div>
+      </div>
+
+      <section class="stats-grid" aria-label="Student library summary">
+        <article class="stat-card"><div><div class="stat-label">Currently Borrowed</div><div class="stat-value" id="stBorrowed">0</div><div class="stat-meta">Active loans</div></div></article>
+        <article class="stat-card stat-card--red"><div><div class="stat-label">Overdue Books</div><div class="stat-value" id="stOverdue">0</div><div class="stat-meta">Return immediately</div></div></article>
+        <article class="stat-card stat-card--violet"><div><div class="stat-label">Pending Fines</div><div class="stat-value" id="stFines">Rs.0</div><div class="stat-meta">Total unpaid</div></div></article>
+        <article class="stat-card stat-card--green"><div><div class="stat-label">SMS Reminders</div><div class="stat-value" id="stReminders">0</div><div class="stat-meta">Notifications received</div></div></article>
+      </section>
+
+      <div class="portal-tabs">
+        <button type="button" class="portal-tab-btn is-active" data-stab="overview">Borrowed Books &amp; Profile</button>
+        <button type="button" class="portal-tab-btn" data-stab="reminders">Fines &amp; Reminders</button>
+        <button type="button" class="portal-tab-btn" data-stab="catalogue">Search Library Books</button>
+      </div>
+
+      <!-- TAB 1: Profile + Active Loans + History -->
+      <section id="tab-overview">
+        <div class="card student-pass-card" style="margin-bottom:20px">
+          <div id="stuProfileInfo">Loading profile…</div>
+          <div style="text-align:center">
+            <div class="qr-box" id="stuQrBox"></div>
+            <div class="qr-code-text" id="stuQrText" style="display:block">—</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-head"><div><h2>Currently Borrowed Books</h2><p class="card-sub">Check issue date, due date and overdue status.</p></div></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Book</th><th>Issued On</th><th>Due Date</th><th>Status / Fine</th></tr></thead>
+              <tbody id="stActiveBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2>Borrowing History</h2><p class="card-sub">Your complete previous and active transactions.</p></div></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Book</th><th>Issued On</th><th>Due Date</th><th>Returned On</th><th>Status</th></tr></thead>
+              <tbody id="stHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Fines & Reminders -->
+      <section id="tab-reminders" class="hidden">
+        <div class="reports-grid">
+          <div class="card">
+            <div class="card-head"><div><h2>My Overdue Fines</h2><p class="card-sub">Pending and paid fine history.</p></div></div>
+            <div class="table-wrap">
+              <table class="data-table" style="min-width:100%">
+                <thead><tr><th>Book</th><th>Days Late</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody id="stFinesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h2>SMS Return Reminders</h2><p class="card-sub">Automatic reminders sent to your mobile number.</p></div></div>
+            <div class="table-wrap">
+              <table class="data-table" style="min-width:100%">
+                <thead><tr><th>Book / Type</th><th>Message</th><th>Date</th></tr></thead>
+                <tbody id="stNotifBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Book Search -->
+      <section id="tab-catalogue" class="hidden">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input class="input search-input" id="stBookSearch" type="search" placeholder="Search books by title, author or ISBN…">
+          </div>
+          <select class="input filter-select" id="stBookCategory">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Title / Author</th><th>ISBN</th><th>Category</th><th>Available</th></tr></thead>
+              <tbody id="stBooksBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal-overlay" id="pwdModal" role="dialog" aria-modal="true" aria-labelledby="pwdTitle">
+    <div class="modal" style="max-width:440px;text-align:left">
+      <div class="modal-header">
+        <h3 id="pwdTitle">Change Portal Password</h3>
+        <button type="button" class="modal-close-btn" id="pwdCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="pwdForm">
+        <div class="modal-body" style="display:grid;gap:14px">
+          <div class="field">
+            <label for="curPwd">Current Password</label>
+            <input class="input" id="curPwd" type="password" required>
+          </div>
+          <div class="field">
+            <label for="newPwd">New Password (min 4 characters)</label>
+            <input class="input" id="newPwd" type="password" minlength="4" required>
+          </div>
+          <div id="pwdMsg" class="card-sub"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="pwdCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/qr.js"></script>
+  <script src="/js/student-portal.js"></script>
+</body>
+</html>

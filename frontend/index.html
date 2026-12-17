@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Library Management and Automatic Book Return Reminder System">
+  <title>Smart College Library · Home</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="public-body">
+
+  <header class="pub-nav">
+    <div class="pub-nav-inner">
+      <a class="pub-brand" href="/">
+        <img src="/images/logo.svg" alt="Smart Library logo">
+        <div>
+          <strong>Smart College Library</strong>
+          <span>Central Knowledge &amp; Book Reminder Portal</span>
+        </div>
+      </a>
+
+      <nav class="pub-links" aria-label="Homepage navigation">
+        <a href="#about">About</a>
+        <a href="#catalogue">Available Books</a>
+        <a href="#portals">Portals</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary btn-sm" id="navAuthBtn" href="/login.html">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="pub-hero">
+    <div class="pub-container pub-hero-grid">
+      <div>
+        <span class="pub-eyebrow">Smart Library Management &amp; Automatic Return Reminder System</span>
+        <h1>Connected College Library with Automatic SMS Return Reminders.</h1>
+        <p>
+          Search real-time shelf availability, borrow books with QR verification, track due dates
+          and fines, and receive automatic SMS reminders before and after your due date.
+        </p>
+        <div class="pub-hero-actions">
+          <a class="btn btn-ghost" href="/login.html?role=student" style="background:#ffffff;color:#0b2447">Student Portal</a>
+          <a class="btn btn-ghost" href="/login.html?role=librarian" style="border-color:rgba(255,255,255,.35);color:#ffffff;background:rgba(255,255,255,.1)">Librarian Login</a>
+          <a class="btn btn-ghost" href="/login.html?role=admin" style="border-color:rgba(255,255,255,.35);color:#ffffff;background:rgba(255,255,255,.1)">Admin Login</a>
+        </div>
+      </div>
+
+      <div class="pub-hero-stats" aria-label="Live library overview">
+        <div class="pub-stat-box">
+          <strong id="pubTotalTitles">&mdash;</strong>
+          <span>Book Titles</span>
+        </div>
+        <div class="pub-stat-box">
+          <strong id="pubAvailableCopies">&mdash;</strong>
+          <span>Copies Ready to Borrow</span>
+        </div>
+        <div class="pub-stat-box">
+          <strong id="pubTotalCategories">&mdash;</strong>
+          <span>Academic Categories</span>
+        </div>
+        <div class="pub-stat-box">
+          <strong>24/7</strong>
+          <span>Automated SMS Due Alerts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section pub-section--white" id="about">
+    <div class="pub-container">
+      <div class="pub-section-head">
+        <h2>About the College Library</h2>
+        <p>Designed to keep students, librarians, and administrators seamlessly connected.</p>
+      </div>
+
+      <div class="portal-grid">
+        <article class="portal-card">
+          <div class="portal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </div>
+          <h3>Automatic SMS Reminders</h3>
+          <p>Students automatically receive SMS reminders before the due date and overdue alerts until the librarian logs the book return.</p>
+        </article>
+
+        <article class="portal-card">
+          <div class="portal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3z"></path><path d="M17 17h4v4h-4z"></path></svg>
+          </div>
+          <h3>QR Code Student &amp; Book Passes</h3>
+          <p>Every student register number and library book includes a scannable QR pass for fast desk issue and return processing.</p>
+        </article>
+
+        <article class="portal-card">
+          <div class="portal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>Role-Based Portals &amp; Fines</h3>
+          <p>Separate secure portals for Students, Librarians, and Administrators with encrypted passwords, fine tracking, and monthly/yearly analytics.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" id="catalogue">
+    <div class="pub-container">
+      <div class="pub-section-head">
+        <h2>Available Books Catalogue</h2>
+        <p>Browse live book availability across departments before visiting the issue desk.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input class="input search-input" id="pubSearchInput" type="search" placeholder="Search available books by title, author, or ISBN…">
+        </div>
+        <select class="input filter-select" id="pubCategoryFilter">
+          <option value="">All Categories</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--text-soft)">
+          <input type="checkbox" id="pubOnlyAvailable" checked>
+          Available on shelf only
+        </label>
+      </div>
+
+      <div class="pub-books-grid" id="pubBooksGrid"></div>
+      <div class="empty-state hidden" id="pubBooksEmpty">
+        <h3>No matching books found</h3>
+        <p>Try a different keyword or clear the category filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section pub-section--white" id="portals">
+    <div class="pub-container">
+      <div class="pub-section-head">
+        <h2>Login Portals</h2>
+        <p>Choose the portal that matches your library role.</p>
+      </div>
+
+      <div class="portal-grid">
+        <article class="portal-card">
+          <h3>Student Login</h3>
+          <p>Sign in with your college register number and password to view borrowed books, due dates, fines, reminders, and search books.</p>
+          <a class="btn btn-primary" href="/login.html?role=student">Open Student Portal</a>
+        </article>
+
+        <article class="portal-card">
+          <h3>Librarian Login</h3>
+          <p>Search students by register number, scan QR codes, issue and return books, monitor overdue records, and send SMS reminders.</p>
+          <a class="btn btn-primary" href="/login.html?role=librarian">Open Librarian Portal</a>
+        </article>
+
+        <article class="portal-card">
+          <h3>Admin Login</h3>
+          <p>Manage student &amp; librarian accounts, categories, permissions, books catalogue, fines, and monthly/yearly library reports.</p>
+          <a class="btn btn-primary" href="/login.html?role=admin">Open Admin Portal</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pub-footer" id="contact">
+    <div class="pub-container pub-footer-grid">
+      <div>
+        <h4>Smart College Library</h4>
+        <p>Central Academic Block, Ground Floor<br>Smart Campus Road, Academic Wing</p>
+      </div>
+      <div>
+        <h4>Library Hours</h4>
+        <p>Monday &ndash; Friday: 8:30 AM &ndash; 6:30 PM<br>Saturday: 9:00 AM &ndash; 2:00 PM<br>Sunday &amp; Public Holidays: Closed</p>
+      </div>
+      <div>
+        <h4>Contact Information</h4>
+        <p>Desk Phone: +91 98765 00110<br>Email: library@college.edu<br>SMS Reminder Support: Automated Daily Alerts</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/home.js"></script>
+</body>
+</html>
